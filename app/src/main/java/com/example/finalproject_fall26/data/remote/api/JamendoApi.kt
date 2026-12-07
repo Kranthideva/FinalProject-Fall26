@@ -9,7 +9,10 @@ interface JamendoApi {
             @Query("client_id") clientId: String,
             @Query("format") format: String = "json",
             @Query("limit") limit: Int = 20,
-            @Query("audioformat") audioFormat: String = "mp31"
-        ): JamendoResponse
+            @Query("audioformat") audioFormat: String = "mp31",
+            @Query("include") include: String = "lyrics",
+            @Query("vocalinstrumental")vocalinstrumental: String ="vocal"
+
+        ):JamendoResponse
     }
 

@@ -6,5 +6,6 @@ data class Song(
     val artist_name: String,
     val album_name: String?,
     val audio: String,
-    val image: String?
+    val image: String?,
+    val lyrics: String?
 )

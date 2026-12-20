@@ -1,110 +1,81 @@
-# Final Project Starter Template - Android Application Development
+# KinDev - Caregiver Support Application
 
-## A. Project Overview
-This repository serves as the official starter template for students' final Android development projects. It provides a clean, pre-configured foundation using modern Android development practices (Jetpack Compose, Material 3, Architecture Components, Retrofit, and Firebase Firestore) without implementing specific application features or business logic. 
+KinDev Care is a specialized Android application designed to assist caregivers in providing engaging and personalized experiences for their loved ones. The app focuses on familiarity, calm activities, and musical therapy.
 
-Students will build upon this template across three milestones to implement their approved REST API and Firebase Firestore functionality.
+## 🚀 Features
 
----
+### 🔐 Caregiver Authentication
+- **Secure Sign In/Sign Up**: Caregivers can create accounts and manage their profile.
+- **Personalized Dashboard**: A dedicated space for caregivers to manage preferences and family data.
 
-## B. Technologies & Dependencies
-The project is configured using Kotlin DSL and Gradle Version Catalogs (`gradle/libs.versions.toml`) with the following core libraries:
+### 👥 Family & Friends
+- **Familiar Faces**: A gallery of loved ones with names and relationships.
+- **Audio Greetings**: Support for recording and playing audio greetings from family members to provide comfort.
+- **Local Storage**: Uses **Room Database** and internal file storage to keep personal photos and audio recordings secure on the device.
 
-### Jetpack Compose & UI
-- **Compose BOM** (Bill of Materials)
-- **Material 3**
-- **Jetpack Compose UI, Graphics, & Tooling Preview**
-- **Activity Compose**
-- **Navigation Compose** (`androidx.navigation:navigation-compose`)
+### 🧩 Calm Activities
+- **Photo Puzzle**: An interactive puzzle game using beautiful imagery.
+- **Match Pictures**: A memory-style matching game designed for cognitive engagement.
+- **Pixabay Integration**: Dynamically fetches high-quality images based on user preferences.
 
-### Networking
-- **Retrofit** (`com.squareup.retrofit2:retrofit`)
-- **Gson Converter** (`com.squareup.retrofit2:converter-gson`)
+### 🎵 My Music
+- **Personalized Music Player**: Stream music using the **Jamendo API**.
+- **Favorite Songs**: Save and manage a list of preferred tracks.
+- **Music Guessing Game**: An engaging activity to identify songs and artists.
+- **Media3 ExoPlayer**: High-performance audio streaming and playback.
 
-### Architecture & Coroutines
-- **Lifecycle ViewModel & Runtime** (`androidx.lifecycle:lifecycle-viewmodel-ktx`, `androidx.lifecycle:lifecycle-runtime-ktx`)
-- **ViewModel Compose & Runtime Compose** (`androidx.lifecycle:lifecycle-viewmodel-compose`, `androidx.lifecycle:lifecycle-runtime-compose`)
-- **Kotlin Coroutines** (`kotlinx-coroutines-core`, `kotlinx-coroutines-android`)
-
-### Firebase
-- **Firebase BoM** (`com.google.firebase:firebase-bom`)
-- **Firebase Firestore** (`com.google.firebase:firebase-firestore`)
-- **Google Services Gradle Plugin** (`com.google.gms.google-services`)
+### ⚙️ Preferences & Settings
+- **Customized Content**: Caregivers can set preferred music genres and picture categories to tailor the experience for their loved one.
 
 ---
 
-## C. Project Structure & Package Breakdown
-The project follows a clean and consistent package structure under `com.example.finalproject_fall26/`:
+## 🛠️ Technical Stack
+
+- **UI**: Jetpack Compose with Material 3.
+- **Navigation**: Compose Navigation for seamless screen transitions.
+- **Concurrency**: Kotlin Coroutines and Flow for reactive data handling.
+- **Local Database**: Room for structured data (Family & Friends).
+- **File Management**: Internal storage for private media files.
+- **Networking**: Retrofit & Gson for API communications (Jamendo, Pixabay).
+- **Backend**: Firebase Authentication and Firestore for cloud sync.
+- **Image Loading**: Coil for asynchronous image loading.
+- **Audio**: Android Media3 (ExoPlayer).
+
+---
+
+## 📂 Project Structure
 
 ```text
 com.example.finalproject_fall26/
-│
 ├── data/
-│   ├── remote/
-│   │   ├── api/          # Retrofit configuration (RetrofitInstance.kt) & API service interfaces
-│   │   └── model/        # REST API response and request data classes
-│   ├── firebase/         # Firebase Firestore data models and helper utilities
-│   └── repository/       # Repositories coordinating REST API and Firestore data sources
-│
-├── viewmodel/            # ViewModels holding UI state and business logic
-│
-└── ui/
-    ├── navigation/       # Navigation Compose setup (NavGraph.kt, Screen routes)
-    ├── screens/          # Composable screens (HomeScreen.kt, DetailScreen.kt, etc.)
-    ├── components/       # Reusable UI components (buttons, cards, list items)
-    └── theme/            # Material 3 theme configuration (Color.kt, Theme.kt, Type.kt)
+│   ├── local/          # Room DB (Dao, Database) & File Manager
+│   ├── model/          # Data classes for API responses & local entities
+│   ├── remote/         # Retrofit API services (Jamendo, Pixabay)
+│   └── repository/     # Repositories (Auth, Family, Music, Pictures)
+├── ui/
+│   ├── navigation/     # NavGraph and Screen definitions
+│   ├── screens/        # Feature-specific Composable screens
+│   └── theme/          # Material 3 Theme configuration
+└── viewmodel/          # ViewModels managing UI state
 ```
 
-### Explanation of Packages:
-1. **`data/remote/api/`**: Contains `RetrofitInstance.kt`, configured for making REST API calls using Retrofit and Gson. Students will add their approved API base URL and service interfaces here.
-2. **`data/remote/model/`**: Houses data classes representing JSON payloads returned by the REST API.
-3. **`data/firebase/`**: Contains data models or helpers for Firebase Firestore interaction.
-4. **`data/repository/`**: Repositories act as the single source of truth, fetching data from remote APIs and reading/writing to Firebase Firestore.
-5. **`viewmodel/`**: ViewModels manage UI state using `StateFlow`, surviving configuration changes (such as device rotation) and exposing state safely to Compose UI.
-6. **`ui/`**: Contains all UI layers, including screen destinations, navigation graph, reusable components, and Material 3 styling.
+---
+
+## ⚙️ Setup Instructions
+
+### Firebase Configuration
+1. Add your `google-services.json` to the `app/` directory.
+2. Enable **Email/Password** authentication in the Firebase Console.
+3. Set up **Cloud Firestore** in test mode or with appropriate rules.
+
+### API Keys
+This project requires API keys for:
+- **Pixabay API**: For fetching activity images.
+- **Jamendo API**: For music streaming.
+
+Place your keys in the `local.properties` file or configure them in `BuildConfig`.
 
 ---
 
-## D. Firebase Configuration Instructions
-The starter template compiles and runs out-of-the-box without requiring Firebase credentials. However, before implementing Milestone 2 (Firebase Firestore integration), each student must connect their application to their own Firebase project:
-
-1. Go to the [Firebase Console](https://console.firebase.google.com/).
-2. Create a new Firebase project (or use an existing one).
-3. Add an **Android app** to your Firebase project using the application ID: `com.example.finalproject_fall26`.
-4. Download the `google-services.json` configuration file.
-5. Place the `google-services.json` file directly inside your app module directory (`app/google-services.json`).
-6. Sync your project with Gradle. The Google Services plugin will automatically detect the file and enable Firebase services.
-
-> **Important**: Do not commit your personal `google-services.json` file to public version control repositories.
-
----
-
-## E. Retrofit Starter Configuration
-An initial reusable Retrofit instance is provided in `data/remote/api/RetrofitInstance.kt`. 
-
-To connect to your approved REST API:
-1. Open `RetrofitInstance.kt`.
-2. Update `BASE_URL` with your API's base URL.
-3. Create your API service interface and data classes in `data/remote/api/` and `data/remote/model/`.
-
----
-
-## F. Architecture & Milestones Overview
-
-### Milestone 1: REST API & Repository
-- Define data models for your approved REST API.
-- Create Retrofit service interfaces.
-- Implement API fetching in your Repository.
-- Build ViewModels to expose API data via `StateFlow`.
-- Create Jetpack Compose screens to display the API data.
-
-### Milestone 2: Firebase Firestore Integration
-- Configure `google-services.json` in the `app/` directory.
-- Implement Firestore write operations (saving user data or items to Firestore).
-- Implement Firestore read operations (retrieving and listening to collection updates).
-- Update ViewModels and UI to support saving and displaying Firestore data.
-
-### Milestone 3: Polish, Navigation & Final Presentation
-- Expand Navigation Compose with additional screens and arguments.
-- Polish Material 3 UI design, error handling, and loading states.
-- Final testing and documentation.
+## 📝 Author
+Developed as a Final Project for the Android Application Development course (Fall '26).

@@ -79,6 +79,8 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     implementation("androidx.media3:media3-exoplayer:1.5.1")
     implementation(platform(libs.androidx.compose.bom))
+    implementation("androidx.compose.material:material-icons-extended")
+    implementation("io.coil-kt:coil-compose:2.7.0")
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)

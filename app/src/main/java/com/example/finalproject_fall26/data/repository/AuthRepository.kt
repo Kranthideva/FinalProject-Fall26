@@ -11,21 +11,24 @@ class AuthRepository {
     private val caregiverRepository = CaregiverRepository()
 
     suspend fun registerCaregiver(
+        name: String,
+        homeDisplayName: String,
         email: String,
         password: String
     ): Result<FirebaseUser> {
         return try {
             val result = firebaseAuth
-                .createUserWithEmailAndPassword(email, password)
+                .createUserWithEmailAndPassword(email.trim(), password)
                 .await()
 
             val user = result.user
                 ?: throw Exception("Registration failed")
 
-            // Save caregiver profile in Firestore
             val saveResult = caregiverRepository.saveCaregiver(
                 uid = user.uid,
-                email = user.email ?: email
+                name = name,
+                email = user.email ?: email,
+                homeDisplayName = homeDisplayName
             )
 
             saveResult.getOrThrow()
@@ -43,7 +46,7 @@ class AuthRepository {
     ): Result<FirebaseUser> {
         return try {
             val result = firebaseAuth
-                .signInWithEmailAndPassword(email, password)
+                .signInWithEmailAndPassword(email.trim(), password)
                 .await()
 
             val user = result.user

@@ -11,12 +11,18 @@ class CaregiverRepository {
 
     suspend fun saveCaregiver(
         uid: String,
-        email: String
+        name: String,
+        email: String,
+        homeDisplayName: String,
+        relationship: String = ""
     ): Result<Unit> {
         return try {
             val caregiver = Caregiver(
                 uid = uid,
+                name = name,
+                relationship = relationship,
                 email = email,
+                homeDisplayName = homeDisplayName,
                 createdAt = System.currentTimeMillis()
             )
 
@@ -44,6 +50,31 @@ class CaregiverRepository {
             val caregiver = document.toObject(Caregiver::class.java)
 
             Result.success(caregiver)
+
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun updateCaregiver(
+        uid: String,
+        name: String,
+        relationship: String,
+        homeDisplayName: String
+    ): Result<Unit> {
+        return try {
+            firestore.collection("caregivers")
+                .document(uid)
+                .update(
+                    mapOf(
+                        "name" to name,
+                        "relationship" to relationship,
+                        "homeDisplayName" to homeDisplayName
+                    )
+                )
+                .await()
+
+            Result.success(Unit)
 
         } catch (e: Exception) {
             Result.failure(e)

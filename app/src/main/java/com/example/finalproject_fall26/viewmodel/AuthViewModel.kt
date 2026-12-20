@@ -27,11 +27,21 @@ class AuthViewModel(
 
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
 
-    fun registerCaregiver(email: String, password: String) {
+    fun registerCaregiver(
+        name: String,
+        homeDisplayName: String,
+        email: String,
+        password: String
+    ) {
         viewModelScope.launch {
             _uiState.value = AuthUiState(isLoading = true)
 
-            val result = repository.registerCaregiver(email, password)
+            val result = repository.registerCaregiver(
+                name = name,
+                homeDisplayName = homeDisplayName,
+                email = email,
+                password = password
+            )
 
             result.onSuccess { user ->
                 _uiState.value = AuthUiState(
